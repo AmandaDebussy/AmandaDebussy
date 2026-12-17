@@ -1,0 +1,93 @@
+# Correção do Flameshot no Ubuntu – Wayland
+
+## 1. Problema
+
+O Flameshot apresentava falha na captura de tela no Ubuntu utilizando Wayland.
+
+Sintomas identificados:
+- Capturava somente o monitor principal.
+- Não conseguia capturar a tela em determinadas tentativas.
+- Exibia a mensagem: `Não foi possível capturar a tela`.
+
+## 2. Ambiente
+
+- Sistema operacional: Ubuntu Resolute
+- Ambiente gráfico: GNOME 50.1
+- Servidor gráfico: Wayland
+- Flameshot original: 13.3.0
+- Flameshot Flatpak: 15.0.0
+
+## 3. Solução aplicada
+
+### Etapa 1 – Instalar dependências do portal
+
+```bash
+sudo apt update
+sudo apt install xdg-desktop-portal xdg-desktop-portal-gnome
+```
+
+Reiniciar o computador após a instalação.
+
+### Etapa 2 – Remover a versão anterior
+
+```bash
+sudo apt remove flameshot
+```
+
+### Etapa 3 – Instalar Flatpak
+
+```bash
+sudo apt install flatpak
+```
+
+Adicionar o repositório Flathub:
+
+```bash
+flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+```
+
+Instalar o Flameshot:
+
+```bash
+flatpak install flathub org.flameshot.Flameshot
+```
+
+### Etapa 4 – Configurar permissão de captura
+
+```bash
+flatpak permission-set screenshot screenshot org.flameshot.Flameshot yes
+```
+
+### Etapa 5 – Testar o funcionamento
+
+```bash
+flatpak run org.flameshot.Flameshot
+```
+
+Após a configuração, o Flameshot voltou a realizar capturas normalmente.
+
+## 4. Configuração do atalho Print Screen
+
+Para facilitar a utilização:
+
+1. Acessar Configurações do Ubuntu.
+2. Entrar em Teclado → Ver e personalizar atalhos.
+3. Desativar o atalho padrão de captura associado ao Print Screen.
+4. Criar um atalho personalizado.
+
+Configuração:
+
+| Campo | Valor |
+|---|---|
+| Nome | Flameshot |
+| Comando | `flatpak run org.flameshot.Flameshot gui` |
+| Tecla | Print Screen |
+
+## 5. Resultado
+
+- Flameshot atualizado para a versão 15.0.0.
+- Captura de tela funcionando no Wayland.
+- Atalho Print Screen configurado.
+- Aplicação funcionando por meio do Flatpak.
+
+**Observação:** no Wayland, a seleção de monitor pode ser necessária devido às limitações do protocolo de captura de tela. Isso não significa necessariamente que o Flameshot esteja apresentando erro.
